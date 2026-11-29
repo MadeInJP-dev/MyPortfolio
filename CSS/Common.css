@@ -525,3 +525,19 @@ button {
     color: var(--color-muted);
     font-family: Consolas, Menlo, monospace;
 }
+
+.code-list a {
+    text-decoration: none;
+}
+
+.code-list a code {
+    color: var(--color-accent-dark);
+}
+
+.code-list a:hover code {
+    text-decoration: underline;
+}
+
+.code-repo {
+    margin: 24px 0 0;
+}

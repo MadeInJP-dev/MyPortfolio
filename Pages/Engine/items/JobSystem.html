@@ -38,13 +38,11 @@
 
         <nav class="header-nav" aria-label="このページの項目">
             <a href="#overview">概要</a>
-            <a href="#movie">動作動画</a>
             <a href="#structure">仕組み</a>
             <a href="#implementation">実装</a>
             <a href="#bugs">不具合と直し方</a>
             <a href="#result">成果と今後</a>
             <a href="#code">主なコード</a>
-            <a href="#reference">参考資料</a>
         </nav>
     </header>
 
@@ -92,30 +90,11 @@
         </section>
 
         <!-- ========================================
-             動作動画
-        ======================================== -->
-        <section class="section detail-section" id="movie">
-            <div class="section-heading">
-                <p class="section-heading__number">02</p>
-
-                <div>
-                    <h2>動作動画</h2>
-                    <p>実際に動いている様子</p>
-                </div>
-            </div>
-
-            <!-- data-youtube に YouTube の動画 ID か URL を入れると埋め込まれます -->
-            <div class="video-embed" data-youtube="" data-title="ジョブシステムの動作動画">
-                <p class="video-embed__placeholder">動画は準備中です</p>
-            </div>
-        </section>
-
-        <!-- ========================================
              仕組み
         ======================================== -->
         <section class="section detail-section" id="structure">
             <div class="section-heading">
-                <p class="section-heading__number">03</p>
+                <p class="section-heading__number">02</p>
 
                 <div>
                     <h2>仕組み</h2>
@@ -147,7 +126,7 @@
         ======================================== -->
         <section class="section detail-section" id="implementation">
             <div class="section-heading">
-                <p class="section-heading__number">04</p>
+                <p class="section-heading__number">03</p>
 
                 <div>
                     <h2>実装</h2>
@@ -182,7 +161,7 @@
         ======================================== -->
         <section class="section detail-section" id="bugs">
             <div class="section-heading">
-                <p class="section-heading__number">05</p>
+                <p class="section-heading__number">04</p>
 
                 <div>
                     <h2>不具合と直し方</h2>
@@ -213,7 +192,7 @@
         ======================================== -->
         <section class="section detail-section" id="result">
             <div class="section-heading">
-                <p class="section-heading__number">06</p>
+                <p class="section-heading__number">05</p>
 
                 <div>
                     <h2>成果と今後</h2>
@@ -250,7 +229,7 @@
         ======================================== -->
         <section class="section detail-section" id="code">
             <div class="section-heading">
-                <p class="section-heading__number">07</p>
+                <p class="section-heading__number">06</p>
 
                 <div>
                     <h2>主なコード</h2>
@@ -259,46 +238,22 @@
             </div>
 
             <ul class="code-list">
-                <li><code>Engine/JobSystem/JobSystem.cpp</code></li>
-                <li><code>Engine/JobSystem/Core/Job/Job.h</code></li>
-                <li><code>Engine/JobSystem/Internal/JobWorker/</code></li>
-                <li><code>Engine/JobSystem/Internal/JobPool/JobPool.h</code></li>
-                <li><code>Engine/JobSystem/Profile/ThreadProfiler.cpp</code></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/JobSystem/JobSystem.cpp" target="_blank" rel="noopener"><code>Engine/JobSystem/JobSystem.cpp</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/JobSystem/Core/Job/Job.h" target="_blank" rel="noopener"><code>Engine/JobSystem/Core/Job/Job.h</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/JobSystem/Internal/JobWorker" target="_blank" rel="noopener"><code>Engine/JobSystem/Internal/JobWorker/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/JobSystem/Internal/JobPool/JobPool.h" target="_blank" rel="noopener"><code>Engine/JobSystem/Internal/JobPool/JobPool.h</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/JobSystem/Profiler/ThreadProfiler.cpp" target="_blank" rel="noopener"><code>Engine/JobSystem/Profiler/ThreadProfiler.cpp</code></a></li>
             </ul>
+            <p class="code-repo"><a class="button-link" href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code" target="_blank" rel="noopener">GitHub でソースコードを見る <span>→</span></a></p>
         </section>
 
-        <!-- ========================================
-             参考資料
-        ======================================== -->
-        <section class="section detail-section" id="reference">
-            <div class="section-heading">
-                <p class="section-heading__number">08</p>
-
-                <div>
-                    <h2>参考資料</h2>
-                    <p>参考にした資料</p>
-                </div>
-            </div>
-
-            <h3 class="content-heading">ワークスティーリング</h3>
-            <ul class="content-list">
-                <li>Molecular Matters「Job System 2.0: Lock-Free Work Stealing」</li>
-                <li>GDC 2015「Parallelizing the Naughty Dog Engine Using Fibers」</li>
-            </ul>
-            <h3 class="content-heading">基礎</h3>
-            <ul class="content-list">
-                <li>書籍『C++ Concurrency in Action』(条件変数、atomic、メモリオーダー、スレッドプール)</li>
-                <li><a href="https://qiita.com/tsukino_/items/3e7fec9cc3e5a310af61" target="_blank" rel="noopener">初心者向けのジョブシステム解説(以前の作品で最初に作った原型の参考)</a></li>
-                <li><a href="https://dexall.co.jp/articles/?p=2079#i-0" target="_blank" rel="noopener">STL のスレッドの考え方と使い方</a></li>
-            </ul>
-        </section>
 
         <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">09</p>
+                <p class="section-heading__number">07</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -327,7 +282,7 @@
     ======================================== -->
     <footer class="site-footer">
         <a href="#top">ページの先頭へ ↑</a>
-        <p>© 2026 PORTFOLIO</p>
+        <p>© 2026 乾 斗弥</p>
     </footer>
 
 
@@ -355,13 +310,11 @@
         aria-hidden="true">
 
         <a href="#overview"><span>01</span> 概要</a>
-        <a href="#movie"><span>02</span> 動作動画</a>
-        <a href="#structure"><span>03</span> 仕組み</a>
-        <a href="#implementation"><span>04</span> 実装</a>
-        <a href="#bugs"><span>05</span> 不具合と直し方</a>
-        <a href="#result"><span>06</span> 成果と今後</a>
-        <a href="#code"><span>07</span> 主なコード</a>
-        <a href="#reference"><span>08</span> 参考資料</a>
+        <a href="#structure"><span>02</span> 仕組み</a>
+        <a href="#implementation"><span>03</span> 実装</a>
+        <a href="#bugs"><span>04</span> 不具合と直し方</a>
+        <a href="#result"><span>05</span> 成果と今後</a>
+        <a href="#code"><span>06</span> 主なコード</a>
 
     </nav>
 

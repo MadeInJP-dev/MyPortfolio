@@ -89,7 +89,9 @@
 
 .profile-content__image {
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
     background: var(--color-surface);
 }
 
@@ -97,6 +99,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 30%;
 }
 
 .profile-content__text h3 {
@@ -286,7 +289,7 @@
     }
 
     .profile-content__image {
-        max-width: 520px;
+        max-width: 240px;
     }
 
     .feature-item {

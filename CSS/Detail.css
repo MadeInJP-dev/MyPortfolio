@@ -157,6 +157,16 @@
     border: 0;
 }
 
+/* 縦長の写真(プロフィールの顔写真) */
+.detail-media--portrait {
+    max-width: 320px;
+    aspect-ratio: 3 / 4;
+}
+
+.detail-media--portrait img {
+    object-position: center 30%;
+}
+
 /* 縦横比を固定しない画像(エディターの画面の切り抜きなど) */
 .detail-media--free {
     aspect-ratio: auto;

@@ -38,7 +38,7 @@
 
         <nav class="header-nav" aria-label="このページの項目">
             <a href="#overview">概要</a>
-            <a href="#movie">動作動画</a>
+            <a href="#editor">エディター</a>
             <a href="#structure">仕組み</a>
             <a href="#implementation">実装</a>
             <a href="#bugs">不具合と直し方</a>
@@ -88,22 +88,20 @@
         </section>
 
         <!-- ========================================
-             動作動画
+             エディターの画面
         ======================================== -->
-        <section class="section detail-section" id="movie">
+        <section class="section detail-section" id="editor">
             <div class="section-heading">
                 <p class="section-heading__number">02</p>
 
                 <div>
-                    <h2>動作動画</h2>
-                    <p>実際に動いている様子</p>
+                    <h2>エディターの画面</h2>
+                    <p>アセットの一覧と読み込みのログ</p>
                 </div>
             </div>
 
-            <!-- data-youtube に YouTube の動画 ID か URL を入れると埋め込まれます -->
-            <div class="video-embed" data-youtube="" data-title="アセット管理の動作動画">
-                <p class="video-embed__placeholder">動画は準備中です</p>
-            </div>
+            <div class="detail-media detail-media--free"><img src="../../../Images/Engine/Screenshots/Editor_Assets.jpg" alt="自作エディターの Assets ウィンドウと Log ウィンドウ。種類ごとのタブとフォルダの木構造でアセットが並び、ログにはテクスチャの解放とシーンの GUID の設定が出ている" loading="lazy"></div>
+            <p class="video-caption">左の Assets ではモデル・テクスチャ・シェーダー・プレハブなどを種類ごとに一覧でき、右の Log にはシーンを切り替えたときのテクスチャの解放が流れています。</p>
         </section>
 
         <!-- ========================================
@@ -233,12 +231,13 @@
             </div>
 
             <ul class="code-list">
-                <li><code>Engine/Resource/</code></li>
-                <li><code>Engine/Persistence/Archive/</code></li>
-                <li><code>Engine/Scene/SceneManager/</code></li>
-                <li><code>Engine/Graphics/Device/AsyncGPUManager/</code></li>
-                <li><code>Editor/Panel/BuildPanel/</code></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/Resource" target="_blank" rel="noopener"><code>Engine/Resource/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/Persistence/Archive" target="_blank" rel="noopener"><code>Engine/Persistence/Archive/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/Scene/SceneManager" target="_blank" rel="noopener"><code>Engine/Scene/SceneManager/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/Graphics/Device/AsyncGPUManager" target="_blank" rel="noopener"><code>Engine/Graphics/Device/AsyncGPUManager/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Editor/Panel/BuildPanel" target="_blank" rel="noopener"><code>Editor/Panel/BuildPanel/</code></a></li>
             </ul>
+            <p class="code-repo"><a class="button-link" href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code" target="_blank" rel="noopener">GitHub でソースコードを見る <span>→</span></a></p>
         </section>
 
         <!-- ========================================
@@ -275,7 +274,7 @@
     ======================================== -->
     <footer class="site-footer">
         <a href="#top">ページの先頭へ ↑</a>
-        <p>© 2026 PORTFOLIO</p>
+        <p>© 2026 乾 斗弥</p>
     </footer>
 
 
@@ -303,7 +302,7 @@
         aria-hidden="true">
 
         <a href="#overview"><span>01</span> 概要</a>
-        <a href="#movie"><span>02</span> 動作動画</a>
+        <a href="#editor"><span>02</span> エディター</a>
         <a href="#structure"><span>03</span> 仕組み</a>
         <a href="#implementation"><span>04</span> 実装</a>
         <a href="#bugs"><span>05</span> 不具合と直し方</a>

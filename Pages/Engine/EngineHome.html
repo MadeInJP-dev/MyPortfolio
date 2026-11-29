@@ -38,9 +38,7 @@
 
         <nav class="header-nav" aria-label="このページの項目">
             <a href="#overview">概要</a>
-            <a href="#movie">紹介動画</a>
             <a href="#pickup">主な技術</a>
-            <a href="#next">今後の課題</a>
         </nav>
     </header>
 
@@ -120,32 +118,12 @@
         </section>
 
         <!-- ========================================
-             紹介動画
-             data-youtube に YouTube の動画 ID か URL を入れると埋め込まれます
-        ======================================== -->
-        <section class="section detail-section" id="movie">
-            <div class="section-heading">
-                <p class="section-heading__number">02</p>
-
-                <div>
-                    <h2>紹介動画</h2>
-                    <p>エンジンで動いている様子</p>
-                </div>
-            </div>
-
-            <div class="video-embed video-embed--main" data-youtube="https://youtu.be/83bZxTWjm4w" data-title="VECTOR REIGN のプレイ動画">
-                <p class="video-embed__placeholder"><a href="https://youtu.be/83bZxTWjm4w" target="_blank" rel="noopener">YouTube で見る</a></p>
-            </div>
-            <p class="video-caption">このエンジンで作った <a href="../Projects/VECTOR_REIGN.html">VECTOR REIGN</a> のプレイ動画です。</p>
-        </section>
-
-        <!-- ========================================
              主な技術
              各項目から詳細ページへ進む
         ======================================== -->
         <section class="section detail-section" id="pickup">
             <div class="section-heading">
-                <p class="section-heading__number">03</p>
+                <p class="section-heading__number">02</p>
 
                 <div>
                     <h2>主な技術</h2>
@@ -156,7 +134,7 @@
             <!-- ECS -->
             <article class="pickup">
                 <div class="video-embed" data-youtube="https://youtu.be/j8_hLePv7RI" data-title="ECS の動作動画">
-                    <p class="video-embed__placeholder">動画は準備中です</p>
+                    <p class="video-embed__placeholder"><a href="https://youtu.be/j8_hLePv7RI" target="_blank" rel="noopener">YouTube で見る</a></p>
                 </div>
 
                 <div>
@@ -168,6 +146,7 @@
                         <li>型がぶつかっても対象のアーキタイプが重ならなければ、待たずに<strong>並列に流します</strong>。</li>
                         <li>最終ボスは、最大 4,000 体のエンティティの群れでできています。</li>
                     </ul>
+                    <p class="pickup__next"><strong>今後の課題</strong> : ワーカーから構造変更の予約を積めるようにし、書かれたチャンクだけを回す変更検出を入れたいです。</p>
                     <a class="button-link" href="items/ECS.html">ECS を詳しく見る <span>→</span></a>
                 </div>
             </article>
@@ -185,15 +164,14 @@
                         <li><strong>GPU の機能</strong> : バインドレス、メッシュシェーダー、レイトレーシング、GPU パーティクルを使っています。</li>
                         <li><strong>VRAM</strong> : 用途別に測ってから削り、3,858 MiB を 1,697 MiB にしました。</li>
                     </ul>
+                    <p class="pickup__next"><strong>今後の課題</strong> : コマンドの記録の並列化と、非同期コンピュートを入れたいです。シーン開始直後の PSO の一斉生成によるカクつきも残っています。</p>
                     <a class="button-link" href="items/DirectX12.html">描画を詳しく見る <span>→</span></a>
                 </div>
             </article>
 
             <!-- ジョブシステム -->
             <article class="pickup">
-                <div class="video-embed" data-youtube="" data-title="ジョブシステムの動作動画">
-                    <p class="video-embed__placeholder">動画は準備中です</p>
-                </div>
+                <div class="detail-media detail-media--free"><img src="../../Images/Engine/JobSystem.svg" alt="ジョブシステムの構成図" loading="lazy"></div>
 
                 <div>
                     <p class="pickup__label">ジョブシステム</p>
@@ -203,15 +181,14 @@
                         <li>先のジョブが終わると自動で流れる、<strong>依存関係つきのジョブ</strong>に対応しています。</li>
                         <li>メインスレッドは待っている間、フレーム内で終わる ECS のジョブだけを<strong>手伝います</strong>。長いロードは拾いません。</li>
                     </ul>
+                    <p class="pickup__next"><strong>今後の課題</strong> : キューをロックフリーにし、ロードと ECS の優先度を分けたいです。</p>
                     <a class="button-link" href="items/JobSystem.html">ジョブシステムを詳しく見る <span>→</span></a>
                 </div>
             </article>
 
             <!-- アセット管理 -->
             <article class="pickup pickup--flip">
-                <div class="video-embed" data-youtube="" data-title="アセット管理の動作動画">
-                    <p class="video-embed__placeholder">動画は準備中です</p>
-                </div>
+                <div class="detail-media"><img src="../../Images/Engine/Screenshots/Editor_AssetList.jpg" alt="自作エディターの Assets ウィンドウ。モデルやテクスチャなどの種類ごとのタブと、フォルダの木構造が並んでいる" loading="lazy"></div>
 
                 <div>
                     <p class="pickup__label">アセット管理</p>
@@ -221,6 +198,7 @@
                         <li>開発中は JSON、配布はバイナリを、<strong>同じ処理</strong>で読み書きします。</li>
                         <li>どのシーンで読んだかを記録し、シーンが消えたら<strong>届かないものをまとめて捨てます</strong>。</li>
                     </ul>
+                    <p class="pickup__next"><strong>今後の課題</strong> : シーン開始直後に、BGM の同期読み込みによるカクつきが残っています。</p>
                     <a class="button-link" href="items/AssetManage.html">アセット管理を詳しく見る <span>→</span></a>
                 </div>
             </article>
@@ -240,28 +218,6 @@
                     <a class="button-link" href="items/OverallDesign.html">全体の設計を詳しく見る <span>→</span></a>
                 </div>
             </article>
-        </section>
-
-        <!-- ========================================
-             今後の課題
-        ======================================== -->
-        <section class="section detail-section" id="next">
-            <div class="section-heading">
-                <p class="section-heading__number">04</p>
-
-                <div>
-                    <h2>今後の課題</h2>
-                    <p>これから改善したいこと</p>
-                </div>
-            </div>
-
-            <ul class="content-list">
-                <li><strong>ECS</strong> : ワーカーから構造変更の予約を積めるようにし、書かれたチャンクだけを回す変更検出を入れたいです。</li>
-                <li><strong>ジョブシステム</strong> : キューをロックフリーにし、ロードと ECS の優先度を分けたいです。</li>
-                <li><strong>描画</strong> : コマンドの記録の並列化と、非同期コンピュートを入れたいです。</li>
-                <li><strong>読み込み</strong> : シーン開始直後の PSO の一斉生成と、BGM の同期読み込みによるカクつきが残っています。</li>
-                <li><strong>ボイド</strong> : 近傍探索は小隊の中の総当たりなので、数を増やすなら一様格子へ置き換えます。</li>
-            </ul>
 
             <div class="prose item-nav__back">
                 <p>このエンジンで作ったゲームは <a href="../Projects/VECTOR_REIGN.html">VECTOR REIGN</a> で紹介しています。</p>
@@ -276,7 +232,7 @@
     ======================================== -->
     <footer class="site-footer">
         <a href="#top">ページの先頭へ ↑</a>
-        <p>© 2026 PORTFOLIO</p>
+        <p>© 2026 乾 斗弥</p>
     </footer>
 
 
@@ -304,9 +260,7 @@
         aria-hidden="true">
 
         <a href="#overview"><span>01</span> 概要</a>
-        <a href="#movie"><span>02</span> 紹介動画</a>
-        <a href="#pickup"><span>03</span> 主な技術</a>
-        <a href="#next"><span>04</span> 今後の課題</a>
+        <a href="#pickup"><span>02</span> 主な技術</a>
 
     </nav>
 

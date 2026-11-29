@@ -119,7 +119,7 @@
     border-top: 1px solid var(--color-border);
 }
 
-.pickup:last-child {
+.pickup:last-of-type {
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -144,6 +144,17 @@
 
 .pickup .content-list {
     margin-bottom: 24px;
+}
+
+/* 各技術の今後の課題 */
+.pickup__next {
+    margin: 0 0 24px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.84rem;
+    line-height: 1.7;
 }
 
 /* ----------------------------------------
