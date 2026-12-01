@@ -176,9 +176,10 @@
                 <div>
                     <h3 class="content-heading">「速く動いて撃つ」手触り</h3>
             <ul class="content-list">
-                <li>ブーストとチャージダッシュは同じエネルギーを使うので、配分に判断が生まれます。</li>
+                <li>ブーストと上昇は同じ燃料を使うので、配分に判断が生まれます。</li>
                 <li>左右の手と左右の肩に別々の武器を付けて撃ち分け、組み合わせはガレージで変更できます。</li>
                 <li>反動、カメラの揺れ、着弾の光、音の重ね鳴らしで発砲の手応えを作りました。</li>
+                <li>移動しながら上半身だけで狙い、空中では速度に合わせて脚が流れるように、アニメーションに<a href="../Engine/items/Animation.html">狙いと腰のひねりの処理</a>を重ねています。</li>
                 <li>敵のミサイルは、直前のダッシュで避けられる値に調整しています。</li>
             </ul>
                 </div>
@@ -238,6 +239,7 @@
                         <tr><td>並列処理</td><td>ワークスティーリングと依存つきジョブ。ECS のシステムとアセットの非同期ロードを並列化</td><td><a href="../Engine/items/JobSystem.html">ジョブシステム</a></td></tr>
                         <tr><td>描画</td><td>レンダーグラフ、メッシュシェーダー、レイトレーシング、バインドレス、GPU パーティクル</td><td><a href="../Engine/items/DirectX12.html">DirectX 12 の描画</a></td></tr>
                         <tr><td>計測と改善</td><td>プロファイラーで原因を特定。爆風の判定 27 ms → 0.05 ms、VRAM 3,858 MiB → 1,697 MiB</td><td><a href="../Engine/items/OverallDesign.html#measure">計測と改善</a></td></tr>
+                        <tr><td>アニメーション</td><td>ステートマシンとレイヤー(上書き / 加算・ボーンマスク)で合成し、狙い・腰のひねり・速度による遅れを重ねる。更新はワーカーで並列、スキニングは GPU</td><td><a href="../Engine/items/Animation.html">アニメーション</a></td></tr>
                         <tr><td>アセット</td><td>GUID で参照し、開発中は JSON・配布はバイナリ。寿命は読み込んだ場所で決める</td><td><a href="../Engine/items/AssetManage.html">アセット管理</a></td></tr>
                         <tr><td>物理</td><td>Jolt Physics を組み込み、判定の窓口を自作。判定対象がない問い合わせは Jolt へ行かずに返す</td><td></td></tr>
                         <tr><td>コード品質</td><td>規約の文書化(約 870 行)、依存図の自動生成、監査。シングルトンは MainEngine の1つだけ</td><td><a href="../Engine/items/OverallDesign.html#coding">コーディング規約</a></td></tr>
@@ -264,7 +266,7 @@
             </div>
 
             <div class="prose">
-                <p>VECTOR REIGN では、開発の一部で Claude Code を使いました。土台と設計は自分で作り、その上の調整やツールの実装を AI に任せています。</p>
+                <p>VECTOR REIGN では、開発の一部で Claude Code を使いました。土台と設計は自分で作り、その上の調整やツールの実装は AI と一緒に進めました。</p>
             </div>
 
             <h3 class="content-heading">分担</h3>
@@ -276,9 +278,9 @@
                         <tr><td>自分 + AI</td><td>計画書づくり(方針は自分で決定。例 : ECS の依存の決め方、アセットの寿命の管理方法)</td></tr>
                         <tr><td>自分 + AI</td><td>リファクタリング(下記の進め方)</td></tr>
                         <tr><td>自分 + AI</td><td>不具合の調査(ログやダンプを一緒に読み、原因の特定と修正の判断は自分)</td></tr>
-                        <tr><td>AI</td><td>UI の整理と見た目の調整</td></tr>
-                        <tr><td>AI</td><td>敵の行動パターンの調整</td></tr>
-                        <tr><td>AI</td><td>エディターの値を取得して確認できる、プロファイラーと監視の機能</td></tr>
+                        <tr><td>自分 + AI</td><td>UI の整理と見た目の調整</td></tr>
+                        <tr><td>自分 + AI</td><td>敵の行動パターンの調整</td></tr>
+                        <tr><td>自分 + AI</td><td>エディターの値を取得して確認できる、プロファイラーと監視の機能</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -320,11 +322,13 @@
                     <tbody>
                         <tr><td>移動</td><td>W A S D</td><td>左スティック</td></tr>
                         <tr><td>視点</td><td>マウス / 矢印キー</td><td>右スティック</td></tr>
-                        <tr><td>ブースト</td><td>Shift</td><td>A</td></tr>
-                        <tr><td>チャージダッシュ</td><td>Space</td><td>X</td></tr>
-                        <tr><td>降下</td><td>Ctrl</td><td>B</td></tr>
+                        <tr><td>ブースト(移動の向きへダッシュ)</td><td>左 Shift</td><td>A</td></tr>
+                        <tr><td>上昇(押している間)</td><td>Space</td><td>X</td></tr>
+                        <tr><td>下降</td><td>左 Ctrl</td><td>B</td></tr>
                         <tr><td>左手 / 右手の武器</td><td>左クリック / 右クリック</td><td>LT / RT</td></tr>
-                        <tr><td>左肩 / 右肩の武器</td><td>Q / E</td><td>LB / RB</td></tr>
+                        <tr><td>左肩 / 右肩のミサイル(押して照準、離して発射)</td><td>Q / E</td><td>LB / RB</td></tr>
+                        <tr><td>一時停止</td><td>Esc</td><td>Start</td></tr>
+                        <tr><td>操作説明の表示切替</td><td>Tab</td><td>Back</td></tr>
                     </tbody>
                 </table>
             </div>

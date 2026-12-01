@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="自作エンジンのアニメーションの詳細です。">
+    <title>アニメーション | 自作エンジン | Portfolio</title>
+
+    <!-- ========================================
+         STYLESHEET
+    ======================================== -->
+    <link rel="stylesheet" href="../../../CSS/Common.css">
+    <link rel="stylesheet" href="../../../CSS/Detail.css">
+    <link rel="stylesheet" href="../../../CSS/Engine.css">
+
+    <!-- ========================================
+         SCRIPT
+    ======================================== -->
+    <script src="../../../Script/Common.js" defer></script>
+    <script src="../../../Script/Video.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ========================================
+         HEADER
+         現在地・このページの項目一覧・HOMEへ戻るリンク
+    ======================================== -->
+    <header class="site-header">
+        <div class="header-location">
+            <a class="header-home" href="../../../index.html"><span>←</span> ホームへ戻る</a>
+            <nav class="header-breadcrumb" aria-label="現在地">
+                <a href="../EngineHome.html">自作エンジン</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">アニメーション</span>
+            </nav>
+        </div>
+
+        <nav class="header-nav" aria-label="このページの項目">
+            <a href="#overview">概要</a>
+            <a href="#structure">仕組み</a>
+            <a href="#pose">ポーズ処理</a>
+            <a href="#implementation">実装</a>
+            <a href="#code">主なコード</a>
+        </nav>
+    </header>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+    <main id="top">
+
+        <section class="detail-hero">
+            <a class="detail-back" href="../EngineHome.html#pickup"><span>←</span> 自作エンジン紹介へ戻る</a>
+            <p class="detail-hero__label">自作エンジン / 技術詳細</p>
+            <h1>アニメーション</h1>
+            <p class="detail-hero__text">ステートマシンとレイヤーでクリップを合成し、その上に入力から計算する動き(狙い・腰のひねり・速度による遅れ)を重ねます。更新はワーカーで並列に行い、スキニングはコンピュートシェーダーで行います。</p>
+        </section>
+
+        <!-- ========================================
+             概要
+        ======================================== -->
+        <section class="section detail-section" id="overview">
+            <div class="section-heading">
+                <p class="section-heading__number">01</p>
+
+                <div>
+                    <h2>概要</h2>
+                    <p>アニメーションの全体像</p>
+                </div>
+            </div>
+
+            <div class="prose">
+                <p>VECTOR REIGN のメカは、移動しながら上半身だけで別の向きを狙い、空中では速度に合わせて脚が流れます。クリップを再生するだけでは作れないこの動きのために、アニメーターを一から作りました。</p>
+            </div>
+            <h3 class="content-heading">1フレームの流れ</h3>
+            <ol class="flow">
+                <li><span>パラメーター<small>入力・接地・射撃・ブーストから書く</small></span></li>
+                <li><span>ステート遷移<small>矢印の条件と終了時間</small></span></li>
+                <li><span>レイヤーの合成<small>上書き / 加算・ボーンマスク</small></span></li>
+                <li><span>ポーズ処理<small>狙い・腰のひねり・構え</small></span></li>
+                <li><span>ボーン行列<small>ワーカーで並列</small></span></li>
+                <li><span>GPU スキニング<small>コンピュートシェーダー</small></span></li>
+            </ol>
+        </section>
+
+        <!-- ========================================
+             仕組み
+        ======================================== -->
+        <section class="section detail-section" id="structure">
+            <div class="section-heading">
+                <p class="section-heading__number">02</p>
+
+                <div>
+                    <h2>仕組み</h2>
+                    <p>設計図とインスタンス</p>
+                </div>
+            </div>
+
+            <h3 class="content-heading">設計図とインスタンスを分ける</h3>
+            <ul class="content-list">
+                <li>アニメーター(設計図)はアセットとして保存し、実行中は読むだけです。書き換えるのはエディターだけにしました。</li>
+                <li>エンティティごとの状態(今のステート・再生位置・遷移の途中)はインスタンスに持たせ、プールに入れてハンドルで指します。</li>
+                <li>エディターで構成を変えると設計図の版数が上がり、インスタンスはそれを見て作り直されます。<strong>動かしながらアニメーターを編集</strong>できます。</li>
+            </ul>
+            <h3 class="content-heading">レイヤーで重ねる</h3>
+            <ul class="content-list">
+                <li>レイヤーごとに、モデルに登録したボーンマスクで効く範囲を絞ります(全身・上半身など)。</li>
+                <li>重ね方は「上書き」と「加算」の2種類です。加算はクリップの最初のフレームとの差を足すので、反動のような動きを後から重ねられます。</li>
+                <li>中身は「ステートグラフ」と、トリガーで1回だけ流す「単発」の2種類です。</li>
+            </ul>
+            <h3 class="content-heading">ステートの遷移</h3>
+            <ul class="content-list">
+                <li>遷移の矢印に条件・終了時間・遷移時間を持たせ、遷移時間の分だけクロスフェードします。条件は Float / Int / Bool / Trigger のパラメーターと比較で書きます。</li>
+                <li>矢印の並び順をそのまま優先度にしました。先に条件を満たしたものが勝ちます。</li>
+                <li>遷移の途中でさらに遷移しても、消えていくステートを積んで混ぜるので、ポーズが飛びません。</li>
+                <li>パラメーターは名前のハッシュで指し、読み込み時に番号へ直します。参照の作り直しが漏れても、落ちずに「遷移しない」だけで済むようにしています。</li>
+                <li>ステートと矢印は、レンダーパイプラインと共通のノードエディターで編集します。</li>
+            </ul>
+        </section>
+
+        <!-- ========================================
+             ポーズ処理
+        ======================================== -->
+        <section class="section detail-section" id="pose">
+            <div class="section-heading">
+                <p class="section-heading__number">03</p>
+
+                <div>
+                    <h2>ポーズ処理</h2>
+                    <p>クリップにない動きを足す</p>
+                </div>
+            </div>
+
+            <div class="prose">
+                <p>レイヤーを合成した後に、入力から計算する動きを並び順に掛けます。メカの「重さ」と「狙っている感じ」はここで作っています。</p>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>種類</th><th>内容</th></tr></thead>
+                    <tbody>
+                        <tr><td>狙い・遅れ</td><td>狙う向きへ腕を追従させ、速度に応じて腕・脚・体全体を遅らせます。地上と空中は切り替えの度合いで混ぜ、前のめりの回転も共有します</td></tr>
+                        <tr><td>腰のひねり</td><td>上半身の向きと脚の向きの差だけ腰をひねり、上半身の根元を逆にひねって打ち消します。脚は地上では進む向きへ、空中では体の正面へ戻します</td></tr>
+                        <tr><td>決まった構え</td><td>今のポーズの関節を中心に、決めた回転とずらしを効きの分だけ掛けます。クリップで大きく曲がった骨でも見た目どおりに効きます</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="content-heading">増やしやすくする</h3>
+            <ul class="content-list">
+                <li>設定は種類ごとの構造体を <code>std::variant</code> で持ち、計算は <code>std::visit</code> で振り分けます。新しい種類を足したときに処理を書き忘れると、<strong>コンパイルエラー</strong>になります。</li>
+                <li>アニメーターの側にはゲームの言葉を持ち込まず、「体の向き」「狙う向き」などの入力の枠だけを用意しました。何を書くかはゲーム側の ECS が名前で決めます。</li>
+            </ul>
+        </section>
+
+        <!-- ========================================
+             実装
+        ======================================== -->
+        <section class="section detail-section" id="implementation">
+            <div class="section-heading">
+                <p class="section-heading__number">04</p>
+
+                <div>
+                    <h2>実装</h2>
+                    <p>並列化と GPU スキニング</p>
+                </div>
+            </div>
+
+            <h3 class="content-heading">ワーカーで並列に更新する</h3>
+            <ul class="content-list">
+                <li>インスタンスの更新は、自分のインスタンスとプールの自分の範囲にしか書かないので、ECS のシステムとしてワーカーで回します。</li>
+                <li>プールを伸ばす作り直しだけはメインスレッドで先に済ませ、ワーカーの中では確保をしません。</li>
+                <li>クリップを重ねる作業用のバッファは、ワーカーごとに <code>thread_local</code> で1つ持って使い回します。ロックも毎回の確保も要りません。</li>
+                <li>ポーズを読む側(武器などの追従・損傷エフェクト・描画)は、読み書きの宣言でこのシステムの後ろに自動で並びます。</li>
+            </ul>
+            <h3 class="content-heading">GPU スキニング</h3>
+            <ul class="content-list">
+                <li>スキニングはコンピュートシェーダーで行い、バッファの番号はバインドレスでルート定数に入れて渡します。</li>
+                <li>上書きする前の位置を小さなバッファへ写して残し、TAA などに使うモーションベクターに回します。</li>
+                <li>スキニングした頂点で BLAS を更新するので、レイトレーシングの影や反射にもアニメーションが反映されます。</li>
+            </ul>
+            <h3 class="content-heading">骨に物を付ける</h3>
+            <ul class="content-list">
+                <li>親のアニメーターが組んだノードのポーズを読み、武器などの子エンティティをノードに追従させます。</li>
+            </ul>
+        </section>
+
+        <!-- ========================================
+             主なコード
+        ======================================== -->
+        <section class="section detail-section" id="code">
+            <div class="section-heading">
+                <p class="section-heading__number">05</p>
+
+                <div>
+                    <h2>主なコード</h2>
+                    <p>ソースの場所</p>
+                </div>
+            </div>
+
+            <ul class="code-list">
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/Graphics/Animation/Animator" target="_blank" rel="noopener"><code>Engine/Graphics/Animation/Animator/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/Graphics/Animation/AnimatorInstance/AnimatorInstance.cpp" target="_blank" rel="noopener"><code>Engine/Graphics/Animation/AnimatorInstance/AnimatorInstance.cpp</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/Graphics/Animation/Animator/PoseModifier/PoseModifierApply.cpp" target="_blank" rel="noopener"><code>Engine/Graphics/Animation/Animator/PoseModifier/PoseModifierApply.cpp</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/Graphics/FrameCompute/SkinningCompute/SkinningCompute.cpp" target="_blank" rel="noopener"><code>Engine/Graphics/FrameCompute/SkinningCompute/SkinningCompute.cpp</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Application/Systems/Animation" target="_blank" rel="noopener"><code>Application/Systems/Animation/</code></a></li>
+                <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Editor/Panel/InspectorPanel/AssetInspector/ResourceDraw/AnimatorEdit/AnimatorEdit.cpp" target="_blank" rel="noopener"><code>Editor/Panel/InspectorPanel/AssetInspector/ResourceDraw/AnimatorEdit/AnimatorEdit.cpp</code></a></li>
+            </ul>
+            <p class="code-repo"><a class="button-link" href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code" target="_blank" rel="noopener">GitHub でソースコードを見る <span>→</span></a></p>
+        </section>
+
+        <!-- ========================================
+             ほかの技術
+        ======================================== -->
+        <section class="section detail-section" id="others">
+            <div class="section-heading">
+                <p class="section-heading__number">06</p>
+
+                <div>
+                    <h2>ほかの技術を見る</h2>
+                    <p>自作エンジンの主な技術</p>
+                </div>
+            </div>
+
+            <ul class="item-nav">
+                <li><a href="ECS.html">ECS <span>→</span></a></li>
+                <li><a href="DirectX12.html">DirectX 12 の描画 <span>→</span></a></li>
+                <li><a href="JobSystem.html">ジョブシステム <span>→</span></a></li>
+                <li><a href="AssetManage.html">アセット管理 <span>→</span></a></li>
+                <li><a href="Animation.html" aria-current="page">アニメーション <span>表示中</span></a></li>
+                <li><a href="OverallDesign.html">全体の設計 <span>→</span></a></li>
+            </ul>
+
+            <div class="item-nav__back">
+                <a class="button-link" href="../EngineHome.html#pickup"><span>←</span> 自作エンジン紹介へ戻る</a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer class="site-footer">
+        <a href="#top">ページの先頭へ ↑</a>
+        <p>© 2026 乾 斗弥</p>
+    </footer>
+
+
+    <!-- ========================================
+         MOBILE MENU
+         スマートフォン用のナビゲーション
+    ======================================== -->
+    <button
+        class="mobile-menu-button"
+        type="button"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="mobile-menu">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+    <nav
+        class="mobile-menu"
+        id="mobile-menu"
+        aria-label="スマートフォン用メニュー"
+        aria-hidden="true">
+
+        <a href="#overview"><span>01</span> 概要</a>
+        <a href="#structure"><span>02</span> 仕組み</a>
+        <a href="#pose"><span>03</span> ポーズ処理</a>
+        <a href="#implementation"><span>04</span> 実装</a>
+        <a href="#code"><span>05</span> 主なコード</a>
+
+    </nav>
+
+</body>
+</html>

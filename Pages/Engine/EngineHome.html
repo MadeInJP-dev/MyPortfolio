@@ -99,6 +99,10 @@
                     <dd>ワークスティーリング型のジョブシステム(依存つきジョブ)</dd>
                 </div>
                 <div>
+                    <dt>アニメーション</dt>
+                    <dd>ステートマシン、レイヤー合成、ポーズ処理、GPU スキニング</dd>
+                </div>
+                <div>
                     <dt>開発期間</dt>
                     <dd>2025年11月〜2026年11月</dd>
                 </div>
@@ -203,8 +207,24 @@
                 </div>
             </article>
 
-            <!-- 全体の設計 -->
+            <!-- アニメーション -->
             <article class="pickup">
+                <div class="detail-media"><img src="../../Images/Projects/VECTOR_REIGN/Stage03.jpg" alt="砂煙を上げて飛ぶ機体" loading="lazy"></div>
+
+                <div>
+                    <p class="pickup__label">アニメーション</p>
+                    <h3 class="pickup__title">クリップの合成に、入力から計算する動きを重ねる</h3>
+                    <ul class="content-list">
+                        <li><strong>ステートマシンとレイヤー</strong>で、ボーンマスクごとに上書き・加算で重ねます。遷移はクロスフェードします。</li>
+                        <li>合成の後に<strong>狙い・腰のひねり・速度による遅れ</strong>を掛け、メカの重さと狙っている感じを作りました。</li>
+                        <li>更新は<strong>ワーカーで並列</strong>に行い、スキニングはコンピュートシェーダーで行います。</li>
+                    </ul>
+                    <a class="button-link" href="items/Animation.html">アニメーションを詳しく見る <span>→</span></a>
+                </div>
+            </article>
+
+            <!-- 全体の設計 -->
+            <article class="pickup pickup--flip">
                 <div class="detail-media"><img src="../../Images/Engine/Screenshots/Editor.jpg" alt="ImGui の自作エディター。レンダーグラフ、アセットの一覧、ログのウィンドウが並んでいる" loading="lazy"></div>
 
                 <div>
