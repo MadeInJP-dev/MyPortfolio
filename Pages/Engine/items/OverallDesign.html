@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="自作エンジンの全体の設計、1フレームの流れ、エディター、コーディング規約、計測と改善の詳細です。">
-    <title>全体の設計 | 自作エンジン | Portfolio</title>
+    <title>全体の設計 | 自作エンジン | 乾 斗弥 ポートフォリオ</title>
 
     <!-- ========================================
          STYLESHEET
@@ -38,7 +38,6 @@
 
         <nav class="header-nav" aria-label="このページの項目">
             <a href="#overview">概要</a>
-            <a href="#editor">自作エディター</a>
             <a href="#structure">層と依存</a>
             <a href="#frame">1フレームの流れ</a>
             <a href="#editor">自作エディター</a>
@@ -90,31 +89,13 @@
             </div>
         </section>
 
-        <!-- ========================================
-             自作エディター
-        ======================================== -->
-        <section class="section detail-section" id="editor">
-            <div class="section-heading">
-                <p class="section-heading__number">02</p>
-
-                <div>
-                    <h2>自作エディター</h2>
-                    <p>エディターの画面</p>
-                </div>
-            </div>
-
-            <figure class="content-figure">
-                <div class="detail-media"><img src="../../../Images/Engine/Screenshots/Editor.jpg" alt="ImGui の自作エディター。上にレンダーグラフ、下にアセットの一覧とログのウィンドウが並んでいる" loading="lazy"></div>
-                <figcaption>ImGui で作った統合エディター。ウィンドウはドッキングでき、レンダーグラフ・アセット・ログ・プロファイラーなどを並べて使います。</figcaption>
-            </figure>
-        </section>
 
         <!-- ========================================
              層と依存
         ======================================== -->
         <section class="section detail-section" id="structure">
             <div class="section-heading">
-                <p class="section-heading__number">03</p>
+                <p class="section-heading__number">02</p>
 
                 <div>
                     <h2>層と依存</h2>
@@ -144,7 +125,7 @@
         ======================================== -->
         <section class="section detail-section" id="frame">
             <div class="section-heading">
-                <p class="section-heading__number">04</p>
+                <p class="section-heading__number">03</p>
 
                 <div>
                     <h2>1フレームの流れ</h2>
@@ -178,13 +159,18 @@
         ======================================== -->
         <section class="section detail-section" id="editor">
             <div class="section-heading">
-                <p class="section-heading__number">05</p>
+                <p class="section-heading__number">04</p>
 
                 <div>
                     <h2>自作エディター</h2>
                     <p>ゲームを作るための道具</p>
                 </div>
             </div>
+
+            <figure class="content-figure">
+                <div class="detail-media"><img src="../../../Images/Engine/Screenshots/Editor.jpg" alt="ImGui の自作エディター。上にレンダーグラフ、下にアセットの一覧とログのウィンドウが並んでいる" loading="lazy"></div>
+                <figcaption>ImGui で作った統合エディター。ウィンドウはドッキングでき、レンダーグラフ・アセット・ログ・プロファイラーなどを並べて使います。</figcaption>
+            </figure>
 
             <ul class="content-list">
                 <li>ImGui(docking)製で、階層・インスペクター・ギズモ・アセットブラウザを持ちます。同じ exe の中で、エディター・ゲーム・エディターを出したままのプレイを切り替えます。</li>
@@ -200,7 +186,7 @@
         ======================================== -->
         <section class="section detail-section" id="coding">
             <div class="section-heading">
-                <p class="section-heading__number">06</p>
+                <p class="section-heading__number">05</p>
 
                 <div>
                     <h2>コーディング規約</h2>
@@ -238,7 +224,7 @@
         ======================================== -->
         <section class="section detail-section" id="measure">
             <div class="section-heading">
-                <p class="section-heading__number">07</p>
+                <p class="section-heading__number">06</p>
 
                 <div>
                     <h2>計測と改善</h2>
@@ -273,7 +259,7 @@
         ======================================== -->
         <section class="section detail-section" id="result">
             <div class="section-heading">
-                <p class="section-heading__number">08</p>
+                <p class="section-heading__number">07</p>
 
                 <div>
                     <h2>成果</h2>
@@ -303,7 +289,7 @@
         ======================================== -->
         <section class="section detail-section" id="code">
             <div class="section-heading">
-                <p class="section-heading__number">09</p>
+                <p class="section-heading__number">08</p>
 
                 <div>
                     <h2>主なコード</h2>
@@ -315,8 +301,6 @@
                 <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Engine/MainEngine.cpp" target="_blank" rel="noopener"><code>Engine/MainEngine.cpp</code></a></li>
                 <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/Source/Application/App.cpp" target="_blank" rel="noopener"><code>Application/App.cpp</code></a></li>
                 <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/BaseProject/BaseProject.props" target="_blank" rel="noopener"><code>BaseProject.props(層の include の検査)</code></a></li>
-                <li><code>環境/Docs/CodingStandards.md</code></li>
-                <li><code>環境/Docs/CodingRulesAudit.md</code></li>
                 <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Editor" target="_blank" rel="noopener"><code>Editor/</code></a></li>
                 <li><a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/tree/main/BaseProject/Source/Engine/Time/HitchMonitor" target="_blank" rel="noopener"><code>Engine/Time/HitchMonitor/</code></a></li>
             </ul>
@@ -329,7 +313,7 @@
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">10</p>
+                <p class="section-heading__number">09</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -387,14 +371,13 @@
         aria-hidden="true">
 
         <a href="#overview"><span>01</span> 概要</a>
-        <a href="#editor"><span>02</span> 自作エディター</a>
-        <a href="#structure"><span>03</span> 層と依存</a>
-        <a href="#frame"><span>04</span> 1フレームの流れ</a>
-        <a href="#editor"><span>05</span> 自作エディター</a>
-        <a href="#coding"><span>06</span> コーディング規約</a>
-        <a href="#measure"><span>07</span> 計測と改善</a>
-        <a href="#result"><span>08</span> 成果</a>
-        <a href="#code"><span>09</span> 主なコード</a>
+        <a href="#structure"><span>02</span> 層と依存</a>
+        <a href="#frame"><span>03</span> 1フレームの流れ</a>
+        <a href="#editor"><span>04</span> 自作エディター</a>
+        <a href="#coding"><span>05</span> コーディング規約</a>
+        <a href="#measure"><span>06</span> 計測と改善</a>
+        <a href="#result"><span>07</span> 成果</a>
+        <a href="#code"><span>08</span> 主なコード</a>
 
     </nav>
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="自作エンジンのアーキタイプ型 ECS の詳細です。">
-    <title>ECS | 自作エンジン | Portfolio</title>
+    <title>ECS | 自作エンジン | 乾 斗弥 ポートフォリオ</title>
 
     <!-- ========================================
          STYLESHEET
@@ -220,8 +220,12 @@
                         <tr><td>システムの依存の循環</td><td>全フェーズで 0</td></tr>
                         <tr><td>チャンクの大きさ</td><td>64 KB(SoA)</td></tr>
                         <tr><td>ボスの個体数</td><td>最大 4,000 体</td></tr>
+                        <tr><td>60 FPS を保ったまま出せるエンティティの数</td><td>50,000 体(ECS のテストシーンで計測)</td></tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="prose">
+                <p>動作確認環境 : Intel Core i7-14650HX(論理24スレッド)/ NVIDIA GeForce RTX 5060 Laptop GPU / メモリ 16 GB</p>
             </div>
             <!-- 未記入: ボイドのシーンで取った ECS の処理時間(操舵の ms、並列での短縮)を追加する場合は上の表に行を足す -->
             <h3 class="content-heading">今後の改善点</h3>

@@ -539,5 +539,8 @@ button {
 }
 
 .code-repo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin: 24px 0 0;
 }

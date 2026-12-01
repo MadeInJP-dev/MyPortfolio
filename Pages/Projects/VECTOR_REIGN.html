@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="DirectX 12 の自作エンジンで動く 3D 高速メカアクション VECTOR REIGN の紹介です。">
-    <title>VECTOR REIGN | Portfolio</title>
+    <title>VECTOR REIGN | 乾 斗弥 ポートフォリオ</title>
 
     <!-- ========================================
          STYLESHEET
@@ -124,7 +124,7 @@
                 </div>
             </dl>
 
-            <p class="code-repo"><a class="button-link" href="https://kobedenshigame.itch.io/vector-reign" target="_blank" rel="noopener">itch.io でダウンロードして遊ぶ <span>→</span></a></p>
+            <p class="code-repo"><a class="button-link" href="https://kobedenshigame.itch.io/vector-reign" target="_blank" rel="noopener">itch.io でダウンロードして遊ぶ <span>→</span></a> <a class="button-link" href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code" target="_blank" rel="noopener">GitHub でソースコードを見る <span>→</span></a></p>
         </section>
 
         <!-- ========================================
@@ -244,7 +244,7 @@
                         <tr><td>ECS</td><td>アーキタイプ型。読み書きの宣言から実行順と並列化を自動で決める。コンポーネント 110 種 / システム 131 種</td><td><a href="../Engine/items/ECS.html">ECS</a></td></tr>
                         <tr><td>並列処理</td><td>ワークスティーリングと依存つきジョブ。ECS のシステムとアセットの非同期ロードを並列化</td><td><a href="../Engine/items/JobSystem.html">ジョブシステム</a></td></tr>
                         <tr><td>描画</td><td>レンダーグラフ、メッシュシェーダー、レイトレーシング、バインドレス、GPU パーティクル</td><td><a href="../Engine/items/DirectX12.html">DirectX 12 の描画</a></td></tr>
-                        <tr><td>計測と改善</td><td>プロファイラーで原因を特定。爆風の判定 27 ms → 0.05 ms、VRAM 3,858 MiB → 1,697 MiB</td><td><a href="../Engine/items/OverallDesign.html#measure">計測と改善</a></td></tr>
+                        <tr><td>計測と改善</td><td>プロファイラーで原因を特定。爆風の判定 27 ms → 0.05 ms、テストシーンの VRAM 3,858 MiB → 1,697 MiB</td><td><a href="../Engine/items/OverallDesign.html#measure">計測と改善</a></td></tr>
                         <tr><td>アニメーション</td><td>ステートマシンとレイヤー(上書き / 加算・ボーンマスク)で合成し、狙い・腰のひねり・速度による遅れを重ねる。更新はワーカーで並列、スキニングは GPU</td><td><a href="../Engine/items/Animation.html">アニメーション</a></td></tr>
                         <tr><td>アセット</td><td>GUID で参照し、開発中は JSON・配布はバイナリ。寿命は読み込んだ場所で決める</td><td><a href="../Engine/items/AssetManage.html">アセット管理</a></td></tr>
                         <tr><td>物理</td><td>Jolt Physics を組み込み、判定の窓口を自作。判定対象がない問い合わせは Jolt へ行かずに返す</td><td></td></tr>
@@ -378,7 +378,7 @@
 
                 <div>
                     <h2>NEXT</h2>
-                    <p>今後の課題・作品情報</p>
+                    <p>今後の課題・使用素材</p>
                 </div>
             </div>
 
@@ -391,7 +391,12 @@
 
             <h3 class="content-heading">素材とツール</h3>
             <ul class="content-list">
+                <li>3D モデル・マテリアル : Fab(Fab Standard License / CC BY 4.0)、Quixel Megascans。プレイヤーの機体も Fab の素材です。</li>
+                <li>CC BY 4.0 のモデル : "Hervarar Dropship" by cybeck、"Machinery device" by maxpsr、"Sci-Fi Surveillance Drone" by Helindu.Art、"Warehouse FBX Model" by Nicholas 3D(いずれも縮小・ローポリ化などの改変あり)</li>
+                <li>音楽 : 魔王魂、創作堂さくら紅葉 / 効果音 : 効果音ラボ</li>
+                <li>フォント : LINE Seed JP、Zen Maru Gothic(SIL OFL 1.1)、Kenney Future(CC0)</li>
                 <li>武器の一部のモデルは Meshy で生成し、Blender で調整しました。テクスチャと効果音の一部はツールで生成しました。</li>
+                <li>全素材とライセンスの一覧は <a href="https://github.com/MadeInJP-dev/VECTOR_REIGN_code/blob/main/%E8%B3%87%E6%96%99/%E9%85%8D%E5%B8%83/CREDITS.txt" target="_blank" rel="noopener">CREDITS.txt</a> に記載しています。</li>
                 <li>開発の一部で Claude Code を使用しています。分担は <a href="#ai-usage">AI USAGE</a> に記載しています。</li>
             </ul>
         </section>
