@@ -57,8 +57,6 @@
 
         <section class="section engine-stats-section" aria-label="規模">
             <div class="engine-stats">
-                <div><strong>約18万行</strong><span>C++ のソース</span></div>
-                <div><strong>約1.1万行</strong><span>HLSL</span></div>
                 <div><strong>131 種</strong><span>ECS のシステム</span></div>
                 <div><strong>43 種</strong><span>描画パス</span></div>
                 <div><strong>最大4,000体</strong><span>ボスの個体数</span></div>
@@ -229,7 +227,7 @@
 
                 <div>
                     <p class="pickup__label">全体の設計</p>
-                    <h3 class="pickup__title">約18万行を読みやすく保つ設計と、自作エディター</h3>
+                    <h3 class="pickup__title">大きくなったコードを読みやすく保つ設計と、自作エディター</h3>
                     <ul class="content-list">
                         <li>Core、Engine、Application、Editor の<strong>4層</strong>に分け、依存の向きを一方向に保ちます。</li>
                         <li>層ごとに静的ライブラリにし、上の層への <code>#include</code> はビルド時に止めます。シングルトンは <code>MainEngine</code> の1つだけです。</li>
