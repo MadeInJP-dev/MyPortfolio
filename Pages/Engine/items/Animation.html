@@ -42,6 +42,7 @@
             <a href="#pose">ポーズ処理</a>
             <a href="#implementation">実装</a>
             <a href="#code">主なコード</a>
+            <a href="#reflection">学びと展望</a>
         </nav>
     </header>
 
@@ -210,11 +211,51 @@
         </section>
 
         <!-- ========================================
+             学んだこと・今後の展望
+        ======================================== -->
+        <section class="section detail-section" id="reflection">
+            <div class="section-heading">
+                <p class="section-heading__number">06</p>
+
+                <div>
+                    <h2>学んだこと・今後の展望</h2>
+                    <p>この技術を作って</p>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection__card">
+                    <p class="reflection__label">ここから学んだこと</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">見た目にかかわる部分は、柔軟性とリッチさを優先する</h3>
+                        <p>アニメーションはプレイヤーが直接目にする部分なので、あとから調整できる柔軟性が大切だと学びました。また、処理負荷を最優先にするのではなく、リッチな動きを選ぶという判断もあることを学びました。</p>
+                        <ul class="content-list">
+                            <li>クリップの再生に、狙い・腰のひねり・速度による遅れを重ね、メカの「重さ」と「狙っている感じ」を出した</li>
+                            <li>動かしながらエディターでアニメーターを編集でき、見た目を確かめながら調整できるようにした</li>
+                            <li>負荷はワーカーでの並列更新と GPU スキニングで受け止め、表現を削らずに済むようにした</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection__card">
+                    <p class="reflection__label">これからの展望</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">IK とアニメーションイベントを追加する</h3>
+                        <p>今後は、IK やアニメーションイベントなどを追加して、表現できる動きをさらに増やしたいです。</p>
+                        <ul class="content-list">
+                            <li>IK で、地面の高さに合わせて足を置くなど、周りの状況に合わせた動きを作る</li>
+                            <li>アニメーションイベントで、足音や射撃などをクリップのタイミングに合わせて起こせるようにする</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">06</p>
+                <p class="section-heading__number">07</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -276,6 +317,7 @@
         <a href="#pose"><span>03</span> ポーズ処理</a>
         <a href="#implementation"><span>04</span> 実装</a>
         <a href="#code"><span>05</span> 主なコード</a>
+        <a href="#reflection"><span>06</span> 学びと展望</a>
 
     </nav>
 

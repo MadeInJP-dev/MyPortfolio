@@ -55,15 +55,6 @@
             <p class="detail-hero__text">描画 API は DirectX 12、ゲーム内のオブジェクト管理にはアーキタイプ型の ECS、並列処理にはジョブシステムを採用しました。ゲームの表現を広げても重くならないよう、処理負荷を意識して作っています。</p>
         </section>
 
-        <section class="section engine-stats-section" aria-label="規模">
-            <div class="engine-stats">
-                <div><strong>131 種</strong><span>ECS のシステム</span></div>
-                <div><strong>43 種</strong><span>描画パス</span></div>
-                <div><strong>最大4,000体</strong><span>ボスの個体数</span></div>
-                <div><strong>約1年</strong><span>開発期間</span></div>
-            </div>
-        </section>
-
         <!-- ========================================
              概要
         ======================================== -->
@@ -78,7 +69,7 @@
             </div>
 
             <div class="prose">
-                <p>約1年(約 966 コミット)かけて、エンジン・エディター・ゲーム(VECTOR REIGN)を個人で開発しました。エンジンは Core・Engine・Application・Editor の4層に分け、依存を一方向にしています。</p>
+                <p>約1年かけて、エンジン・エディター・ゲーム(VECTOR REIGN)を個人で開発しました。エンジンは Core・Engine・Application・Editor の4層に分け、依存を一方向にしています。</p>
                 <p>1フレームでは、シーンごとの ECS をフェーズ順に回し、各フェーズの中ではシステムの読み書きの宣言から実行順を自動で決めて、ぶつからないものをジョブシステムで並列に流します。描画は、ゲーム側が積んだ描画要求をエンジンが並べ替え、カメラごとのレンダーグラフで実行します。CPU と GPU はフェンスで最大3フレームずらして並行させています。</p>
                 <p>見どころは ECS、DirectX 12 の描画、ジョブシステムの3つです。下の「主な技術」から、それぞれの詳しい説明へ進めます。物理は Jolt Physics、メッシュレットの生成は DirectXMesh、エディターの UI は ImGui を使っています。</p>
             </div>

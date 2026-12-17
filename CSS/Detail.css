@@ -175,3 +175,63 @@
 .detail-media--free img {
     height: auto;
 }
+
+/* ----------------------------------------
+   学んだこと・今後の展望(各ページ共通の記入欄)
+---------------------------------------- */
+.reflection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.reflection__card {
+    padding: 28px 30px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+}
+
+.reflection__label {
+    margin: 0 0 12px;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.reflection__body {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.95;
+}
+
+.reflection__body > :first-child {
+    margin-top: 0;
+}
+
+.reflection__body > :last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+    .reflection {
+        grid-template-columns: 1fr;
+    }
+}
+
+.reflection__title {
+    margin: 0 0 12px;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.reflection__body .content-list {
+    margin-top: 14px;
+}
+
+/* 画像の並びの直後に続く説明 */
+.detail-gallery + .content-list {
+    margin-top: 24px;
+}

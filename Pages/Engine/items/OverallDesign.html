@@ -45,6 +45,7 @@
             <a href="#measure">計測と改善</a>
             <a href="#result">成果</a>
             <a href="#code">主なコード</a>
+            <a href="#reflection">学びと展望</a>
         </nav>
     </header>
 
@@ -81,7 +82,7 @@
                 <table class="data-table">
                     <thead><tr><th>項目</th><th>値</th></tr></thead>
                     <tbody>
-                        <tr><td>開発期間</td><td>2025年11月〜2026年11月 / 約 966 コミット</td></tr>
+                        <tr><td>開発期間</td><td>2025年11月〜2026年11月(約1年)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -307,11 +308,51 @@
 
 
         <!-- ========================================
+             学んだこと・今後の展望
+        ======================================== -->
+        <section class="section detail-section" id="reflection">
+            <div class="section-heading">
+                <p class="section-heading__number">09</p>
+
+                <div>
+                    <h2>学んだこと・今後の展望</h2>
+                    <p>この技術を作って</p>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection__card">
+                    <p class="reflection__label">ここから学んだこと</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">項目の分離、層の依存の整理、最適化の時期</h3>
+                        <p>互いに参照し合っていたゲームとエンジンのコードを整理する中で、項目ごとに分けること、早すぎる最適化はしないこと、層の依存を整理することの大切さを学びました。</p>
+                        <ul class="content-list">
+                            <li><strong>項目の分離</strong>：描画・ECS・ジョブ・リソースなどを分け、持ち主が unique_ptr で持って使う側へ配る</li>
+                            <li><strong>早すぎる最適化をしない</strong>：まずは素直に作り、計測で原因が分かってから直す</li>
+                            <li><strong>層の依存の整理</strong>：Core・Engine・Application・Editor の4層に分け、上の層の #include はビルドで止める</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection__card">
+                    <p class="reflection__label">これからの展望</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">エンジンとゲームを完全に分ける</h3>
+                        <p>今後は、エンジンとゲームを完全に分離し、エンジン側でゲームのファイルを作るような仕組みにしていきたいです。</p>
+                        <ul class="content-list">
+                            <li>エンジンを単体で取り出せるようにし、ゲームはその上に乗る別のプロジェクトにする</li>
+                            <li>エンジン側からゲームのプロジェクトやファイルを作り、そこからゲームを組み立てられるようにする</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">09</p>
+                <p class="section-heading__number">10</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -376,6 +417,7 @@
         <a href="#measure"><span>06</span> 計測と改善</a>
         <a href="#result"><span>07</span> 成果</a>
         <a href="#code"><span>08</span> 主なコード</a>
+        <a href="#reflection"><span>09</span> 学びと展望</a>
 
     </nav>
 

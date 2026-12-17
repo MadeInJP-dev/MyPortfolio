@@ -43,6 +43,7 @@
             <a href="#bugs">不具合と直し方</a>
             <a href="#result">成果と今後</a>
             <a href="#code">主なコード</a>
+            <a href="#reflection">学びと展望</a>
         </nav>
     </header>
 
@@ -248,11 +249,51 @@
 
 
         <!-- ========================================
+             学んだこと・今後の展望
+        ======================================== -->
+        <section class="section detail-section" id="reflection">
+            <div class="section-heading">
+                <p class="section-heading__number">07</p>
+
+                <div>
+                    <h2>学んだこと・今後の展望</h2>
+                    <p>この技術を作って</p>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection__card">
+                    <p class="reflection__label">ここから学んだこと</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">スレッド間の動きと、依存関係</h3>
+                        <p>ジョブシステムを作り、不具合を直していく中で、複数のスレッドが同時に動くときの振る舞いと、ジョブ同士の依存関係の扱い方を学びました。</p>
+                        <ul class="content-list">
+                            <li><strong>スレッド間の動き</strong>：ワーカーが寝る・起きる流れや、ほかのワーカーのキューから仕事を盗む流れ</li>
+                            <li><strong>依存関係</strong>：残りの数を atomic に減らし、0 にしたスレッドだけがキューへ積むことで、二重実行を防ぐ</li>
+                            <li><strong>不具合から</strong>：リングが一周して実行中のジョブを上書きするなど、並列ならではの不具合の原因の追い方</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection__card">
+                    <p class="reflection__label">これからの展望</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">ワーカーのキューをロックフリーに</h3>
+                        <p>いまのワーカーごとのキューは、ミューテックスで守った両端キューです。今後はこれをロックフリーにして、スレッド同士の取り合いを減らしたいです。</p>
+                        <ul class="content-list">
+                            <li>ロックフリーの両端キュー（Chase-Lev など）に置き換え、ロックの待ちをなくす</li>
+                            <li>置き換える前と後で計測し、どれだけ速くなったかを数字で確かめる</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">07</p>
+                <p class="section-heading__number">08</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -315,6 +356,7 @@
         <a href="#bugs"><span>04</span> 不具合と直し方</a>
         <a href="#result"><span>05</span> 成果と今後</a>
         <a href="#code"><span>06</span> 主なコード</a>
+        <a href="#reflection"><span>07</span> 学びと展望</a>
 
     </nav>
 

@@ -44,6 +44,7 @@
             <a href="#bugs">不具合と直し方</a>
             <a href="#result">成果</a>
             <a href="#code">主なコード</a>
+            <a href="#reflection">学びと展望</a>
         </nav>
     </header>
 
@@ -241,11 +242,51 @@
         </section>
 
         <!-- ========================================
+             学んだこと・今後の展望
+        ======================================== -->
+        <section class="section detail-section" id="reflection">
+            <div class="section-heading">
+                <p class="section-heading__number">08</p>
+
+                <div>
+                    <h2>学んだこと・今後の展望</h2>
+                    <p>この技術を作って</p>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection__card">
+                    <p class="reflection__label">ここから学んだこと</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">ファイルパスに依存しない参照の大切さ</h3>
+                        <p>アセットをファイルのパスではなく GUID で参照する仕組みを作り、パスに依存しないことの大切さを学びました。パスで指していると、ファイルを移動したり名前を変えたりするたびに参照が切れてしまいます。</p>
+                        <ul class="content-list">
+                            <li>元ファイルの隣に GUID と種類を書いた .assetmeta を置き、移動や名前の変更をしても参照が切れないようにした</li>
+                            <li>開発中の JSON と配布用のバイナリのどちらでも、同じ GUID で同じアセットを指せる</li>
+                            <li>配布用の書き出しでも、シーンから GUID をたどって必要なアセットだけを集められる</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection__card">
+                    <p class="reflection__label">これからの展望</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">ライセンスなどの情報も、アセットと一緒に管理する</h3>
+                        <p>今後は、アセットごとのメタデータにライセンスなどの情報を明記し、アセット本体と同時に管理できるようにしたいです。</p>
+                        <ul class="content-list">
+                            <li>.assetmeta に、出典・作者・ライセンスなどを書けるようにする</li>
+                            <li>配布用の書き出しのときに、使っているアセットのライセンスの一覧も一緒に作れるようにする</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">08</p>
+                <p class="section-heading__number">09</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -309,6 +350,7 @@
         <a href="#bugs"><span>05</span> 不具合と直し方</a>
         <a href="#result"><span>06</span> 成果</a>
         <a href="#code"><span>07</span> 主なコード</a>
+        <a href="#reflection"><span>08</span> 学びと展望</a>
 
     </nav>
 

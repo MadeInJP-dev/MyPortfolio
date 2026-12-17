@@ -45,6 +45,7 @@
             <a href="#vram">VRAM の削減</a>
             <a href="#result">成果と計測</a>
             <a href="#code">主なコード</a>
+            <a href="#reflection">学びと展望</a>
         </nav>
     </header>
 
@@ -230,6 +231,22 @@
                 <li>スキニング後の頂点で BLAS を作り直さずに<strong>更新</strong>し、静的な BLAS は数フレームに分けて圧縮します。</li>
                 <li>ボイド 4,000 体は、光の筋が出ている間だけレイトレーシングの対象に登録します。</li>
             </ul>
+            <h3 class="content-heading">レイトレーシングの ON / OFF</h3>
+            <div class="detail-gallery">
+                <figure class="content-figure">
+                    <div class="detail-media"><img src="../../../Images/Engine/Screenshots/Hangar_RT_On.jpg" alt="レイトレーシングとボリュメトリックフォグをオンにした格納庫。照明の当たらない場所が暗く沈み、光の筋が見える" loading="lazy"></div>
+                    <figcaption><strong>ON</strong> : レイトレーシングとボリュメトリックフォグあり</figcaption>
+                </figure>
+                <figure class="content-figure">
+                    <div class="detail-media"><img src="../../../Images/Engine/Screenshots/Hangar_RT_Off.jpg" alt="レイトレーシングとボリュメトリックフォグをオフにした格納庫。全体が均一に明るく、陰影が弱い" loading="lazy"></div>
+                    <figcaption><strong>OFF</strong> : レイトレーシングとボリュメトリックフォグなし</figcaption>
+                </figure>
+            </div>
+            <ul class="content-list">
+                <li>ON では、照明の当たらない場所が暗く沈み、メカやアームにはっきりした陰影がつきます。天井の照明からは光の筋も見えます。</li>
+                <li>OFF では、画面全体がほぼ均一に明るくなり、陰影が弱く平板な見た目になります。</li>
+                <li>じっくり見せる格納庫ではレイトレーシングで見た目を優先し、速さが要る戦闘ではシャドウマップ中心の軽い描画に切り替えています。</li>
+            </ul>
             <h3 class="content-heading">GPU パーティクルと画面効果</h3>
             <ul class="content-list">
                 <li>発生・更新・描画リストの作成をコンピュートシェーダーで行い、<code>ExecuteIndirect</code> で描きます。粒の数を CPU へ読み戻しません。</li>
@@ -321,11 +338,51 @@
 
 
         <!-- ========================================
+             学んだこと・今後の展望
+        ======================================== -->
+        <section class="section detail-section" id="reflection">
+            <div class="section-heading">
+                <p class="section-heading__number">09</p>
+
+                <div>
+                    <h2>学んだこと・今後の展望</h2>
+                    <p>この技術を作って</p>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection__card">
+                    <p class="reflection__label">ここから学んだこと</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">描画の一通りの流れと、VRAM・ポストエフェクトの実際</h3>
+                        <p>描画まわりを一から組んだことで、1フレームの描画が画面に出るまでの流れを一通り学びました。あわせて、VRAM の節約の仕方と、ポストエフェクトが実際の画面にどう効くかを確かめられました。</p>
+                        <ul class="content-list">
+                            <li><strong>描画の流れ</strong>：コマンドの記録、バリア、フェンスによる CPU と GPU の同期までを自分で組んだ</li>
+                            <li><strong>VRAM の節約</strong>：中間テクスチャのメモリエイリアシングなどで、テストシーンを 3,858 MB → 1,697 MB に</li>
+                            <li><strong>ポストエフェクト</strong>：GTAO や TAA などを実装し、入れる前と後で画面がどう変わるかを比べた</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection__card">
+                    <p class="reflection__label">これからの展望</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">パスを簡単に足せる仕組みと、幅広い表現</h3>
+                        <p>今後は、描画パスをもっと簡単に追加できるようにしたいです。また、フォトリアルやアニメ風など、これまでとは違う表現にも幅広く触れてみたいです。</p>
+                        <ul class="content-list">
+                            <li>新しいパスを、より少ない手順で追加できるようにレンダーグラフまわりを整える</li>
+                            <li>フォトリアルな表現とアニメ風（トゥーン）の表現の両方に挑戦し、表現の引き出しを増やす</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">09</p>
+                <p class="section-heading__number">10</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -390,6 +447,7 @@
         <a href="#vram"><span>06</span> VRAM の削減</a>
         <a href="#result"><span>07</span> 成果と計測</a>
         <a href="#code"><span>08</span> 主なコード</a>
+        <a href="#reflection"><span>09</span> 学びと展望</a>
 
     </nav>
 

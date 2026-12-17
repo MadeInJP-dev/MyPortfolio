@@ -43,6 +43,7 @@
             <a href="#implementation">実装</a>
             <a href="#result">成果と計測</a>
             <a href="#code">主なコード</a>
+            <a href="#reflection">学びと展望</a>
         </nav>
     </header>
 
@@ -261,11 +262,51 @@
 
 
         <!-- ========================================
+             学んだこと・今後の展望
+        ======================================== -->
+        <section class="section detail-section" id="reflection">
+            <div class="section-heading">
+                <p class="section-heading__number">07</p>
+
+                <div>
+                    <h2>学んだこと・今後の展望</h2>
+                    <p>この技術を作って</p>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection__card">
+                    <p class="reflection__label">ここから学んだこと</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">メモリ管理を深く理解した</h3>
+                        <p>アーキタイプごとに 64 KB のチャンクへデータを敷き詰める仕組みを作る中で、メモリ管理について深く学びました。CPU がデータをどう読むかを考えるようになり、メモリの扱い方が以前より慎重になりました。</p>
+                        <ul class="content-list">
+                            <li>型ごとに違うアライメントをそろえ、64 KB に何体入るかをアーキタイプごとに計算する</li>
+                            <li>コンポーネントごとの配列（SoA）にして、システムが読むデータを連続させ、キャッシュに乗せる</li>
+                            <li>ID に世代を持たせ、削除済みのエンティティを古い ID で触る誤操作を防ぐ</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="reflection__card">
+                    <p class="reflection__label">これからの展望</p>
+                    <div class="reflection__body">
+                        <h3 class="reflection__title">生成と削除を、複数のスレッドから起こせるように</h3>
+                        <p>いまはエンティティの生成と削除を CommandBuffer に予約し、次のフレームの最初にシングルスレッドでまとめて反映しています。今後は、これを複数のスレッドから起こせるようにしたいです。</p>
+                        <ul class="content-list">
+                            <li>ワーカースレッドで動くシステムの中からも、生成と削除の予約を積めるようにする</li>
+                            <li>複数のスレッドから積まれた予約を、正しい順序で安全に反映する仕組みを作る</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
              ほかの技術
         ======================================== -->
         <section class="section detail-section" id="others">
             <div class="section-heading">
-                <p class="section-heading__number">07</p>
+                <p class="section-heading__number">08</p>
 
                 <div>
                     <h2>ほかの技術を見る</h2>
@@ -328,6 +369,7 @@
         <a href="#implementation"><span>04</span> 実装</a>
         <a href="#result"><span>05</span> 成果と計測</a>
         <a href="#code"><span>06</span> 主なコード</a>
+        <a href="#reflection"><span>07</span> 学びと展望</a>
 
     </nav>
 
